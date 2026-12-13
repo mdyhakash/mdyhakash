@@ -1,14 +1,21 @@
 import { ArrowUpRight } from "lucide-react";
 
-export default function ProjectRow({ name, desc, tech, links = [] }) {
+export default function ProjectRow({ name, desc, tech, links = [], caseStudy }) {
+  const displayLinks = caseStudy?.slug
+    ? [
+        { label: "Case Study", href: `/projects/${caseStudy.slug}` },
+        ...links.filter((l) => l.label.toLowerCase() === "live"),
+      ]
+    : links;
+
   return (
     <div className="border-b border-gray-100 py-4 last:border-0">
       <p className="font-semibold text-gray-900">{name}</p>
-      <p className="mt-1 text-sm">{desc}</p>
+      {desc && <p className="mt-1 text-sm">{desc}</p>}
       {tech && <p className="mt-1 font-mono text-xs text-gray-400">{tech}</p>}
-      {links.length > 0 && (
+      {displayLinks.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium">
-          {links.map((l) => (
+          {displayLinks.map((l) => (
             <a
               key={l.label}
               href={l.href}

@@ -1,12 +1,27 @@
+import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Section from "@/components/Section";
 import ProjectRow from "@/components/ProjectRow";
 import SkillsTable from "@/components/SkillsTable";
 import ExperienceRow from "@/components/ExperienceRow";
 import AwardRow from "@/components/AwardRow";
-import { profile, projects, publications, skills, learning, experience, education, awards, community } from "./data";
+import { getPortfolio } from "@/lib/getPortfolio";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const {
+    profile,
+    projects,
+    otherProjects,
+    publications,
+    skills,
+    learning,
+    experience,
+    education,
+    awards,
+    community,
+  } = await getPortfolio();
   return (
     <>
       <main className="mx-auto max-w-[860px] px-6 py-16">
@@ -14,6 +29,52 @@ export default function Home() {
 
         <Section title="Projects">
           {projects.map((p) => <ProjectRow key={p.name} {...p} />)}
+          {otherProjects.length > 0 && (
+            <div className="mt-6 pt-2">
+              <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-emerald-600">
+                More Projects
+              </p>
+              <ul>
+                {otherProjects.map((p) => (
+                  <li
+                    key={p.name}
+                    className="flex items-baseline justify-between gap-4 border-b border-gray-100 py-2 text-sm last:border-0"
+                  >
+                    <div>
+                      <span className="font-medium text-gray-900">{p.name}</span>
+                      {p.note && <span className="ml-2 text-gray-500">— {p.note}</span>}
+                    </div>
+                    {(p.href || p.caseStudy?.slug) && (
+                      <div className="flex shrink-0 items-center gap-3 text-xs font-medium">
+                        {p.href && (
+                          <a
+                            href={p.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-0.5 text-emerald-700 transition hover:text-emerald-900"
+                          >
+                            GitHub
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                        {p.caseStudy?.slug && (
+                          <a
+                            href={`/projects/${p.caseStudy.slug}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-0.5 text-emerald-700 transition hover:text-emerald-900"
+                          >
+                            Case Study
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </Section>
 
         <Section title="Publications">
@@ -62,7 +123,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-gray-100 py-6 text-center text-xs text-gray-400">
-        Built by Akash
+        Built by mdyhakash
       </footer>
     </>
   );
