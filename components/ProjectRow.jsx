@@ -1,9 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 
 export default function ProjectRow({ name, desc, tech, links = [], caseStudy }) {
-  const displayLinks = caseStudy?.slug
+  const slug = typeof caseStudy === "string" ? caseStudy : caseStudy?.slug;
+  const displayLinks = slug
     ? [
-        { label: "Case Study", href: `/projects/${caseStudy.slug}` },
+        { label: "Case Study", href: `/projects/${slug}` },
         ...links.filter((l) => l.label.toLowerCase() === "live"),
       ]
     : links;

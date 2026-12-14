@@ -5,23 +5,20 @@ import ProjectRow from "@/components/ProjectRow";
 import SkillsTable from "@/components/SkillsTable";
 import ExperienceRow from "@/components/ExperienceRow";
 import AwardRow from "@/components/AwardRow";
-import { getPortfolio } from "@/lib/getPortfolio";
+import {
+  profile,
+  projects,
+  otherProjects,
+  publications,
+  skills,
+  learning,
+  experience,
+  education,
+  awards,
+  community,
+} from "./data";
 
-export const dynamic = "force-dynamic";
-
-export default async function Home() {
-  const {
-    profile,
-    projects,
-    otherProjects,
-    publications,
-    skills,
-    learning,
-    experience,
-    education,
-    awards,
-    community,
-  } = await getPortfolio();
+export default function Home() {
   return (
     <>
       <main className="mx-auto max-w-[860px] px-6 py-16">
@@ -44,7 +41,7 @@ export default async function Home() {
                       <span className="font-medium text-gray-900">{p.name}</span>
                       {p.note && <span className="ml-2 text-gray-500">— {p.note}</span>}
                     </div>
-                    {(p.href || p.caseStudy?.slug) && (
+                    {(p.href || p.caseStudy) && (
                       <div className="flex shrink-0 items-center gap-3 text-xs font-medium">
                         {p.href && (
                           <a
@@ -57,9 +54,9 @@ export default async function Home() {
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         )}
-                        {p.caseStudy?.slug && (
+                        {(typeof p.caseStudy === "string" ? p.caseStudy : p.caseStudy?.slug) && (
                           <a
-                            href={`/projects/${p.caseStudy.slug}`}
+                            href={`/projects/${typeof p.caseStudy === "string" ? p.caseStudy : p.caseStudy.slug}`}
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-0.5 text-emerald-700 transition hover:text-emerald-900"
