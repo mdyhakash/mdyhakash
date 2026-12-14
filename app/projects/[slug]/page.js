@@ -1,9 +1,10 @@
 import fs from "fs";
 import path from "path";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { marked } from "marked";
+import ScreenshotSlider from "@/components/ScreenshotSlider";
 import { projects, otherProjects } from "@/app/data";
 
 const allProjects = [...projects, ...otherProjects];
@@ -28,190 +29,6 @@ export async function generateMetadata({ params }) {
   };
 }
 
-function renderInline(text) {
-  const parts = [];
-  const regex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
-  let lastIndex = 0;
-  let match;
-  let key = 0;
-
-  while ((match = regex.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      parts.push(text.slice(lastIndex, match.index));
-    }
-    const token = match[0];
-    if (token.startsWith("**")) {
-      parts.push(
-        <strong key={key++} className="font-semibold text-gray-900">
-          {token.slice(2, -2)}
-        </strong>
-      );
-    } else if (token.startsWith("*")) {
-      parts.push(
-        <em key={key++} className="italic">
-          {token.slice(1, -1)}
-        </em>
-      );
-    } else if (token.startsWith("`")) {
-      parts.push(
-        <code
-          key={key++}
-          className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs text-gray-800"
-        >
-          {token.slice(1, -1)}
-        </code>
-      );
-    } else if (token.startsWith("[")) {
-      const m = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-      if (m) {
-        parts.push(
-          <a
-            key={key++}
-            href={m[2]}
-            target="_blank"
-            rel="noreferrer"
-            className="text-emerald-700 underline hover:text-emerald-900"
-          >
-            {m[1]}
-          </a>
-        );
-      }
-    }
-    lastIndex = regex.lastIndex;
-  }
-
-  if (lastIndex < text.length) {
-    parts.push(text.slice(lastIndex));
-  }
-  return parts;
-}
-
-function MarkdownContent({ source }) {
-  const cleaned = source.replace(/<!--[\s\S]*?-->/g, "");
-  const lines = cleaned.split(/\r?\n/);
-  const elements = [];
-  let i = 0;
-  let key = 0;
-
-  while (i < lines.length) {
-    const line = lines[i];
-    const trimmed = line.trim();
-
-    if (!trimmed) {
-      i++;
-      continue;
-    }
-
-    if (trimmed.startsWith("```")) {
-      const codeLines = [];
-      i++;
-      while (i < lines.length && !lines[i].trim().startsWith("```")) {
-        codeLines.push(lines[i]);
-        i++;
-      }
-      i++;
-      elements.push(
-        <pre
-          key={key++}
-          className="overflow-x-auto rounded-lg border border-gray-100 bg-gray-50 p-4 font-mono text-xs text-gray-800"
-        >
-          <code>{codeLines.join("\n")}</code>
-        </pre>
-      );
-      continue;
-    }
-
-    if (trimmed === "---") {
-      elements.push(<hr key={key++} className="my-6 border-gray-100" />);
-      i++;
-      continue;
-    }
-
-    if (trimmed.startsWith("### ")) {
-      elements.push(
-        <h3 key={key++} className="mt-6 text-base font-semibold text-gray-900">
-          {renderInline(trimmed.slice(4))}
-        </h3>
-      );
-      i++;
-      continue;
-    }
-
-    if (trimmed.startsWith("## ")) {
-      elements.push(
-        <h2
-          key={key++}
-          className="mt-10 mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-emerald-600"
-        >
-          {trimmed.slice(3)}
-        </h2>
-      );
-      i++;
-      continue;
-    }
-
-    if (trimmed.startsWith("# ")) {
-      elements.push(
-        <h2 key={key++} className="mt-8 text-xl font-bold text-gray-900">
-          {renderInline(trimmed.slice(2))}
-        </h2>
-      );
-      i++;
-      continue;
-    }
-
-    const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
-    if (imgMatch) {
-      elements.push(
-        <figure key={key++} className="my-4 overflow-hidden rounded-lg border border-gray-100">
-          <Image
-            src={imgMatch[2]}
-            alt={imgMatch[1] || "Screenshot"}
-            width={860}
-            height={540}
-            className="h-auto w-full object-cover"
-          />
-          {imgMatch[1] && (
-            <figcaption className="border-t border-gray-100 bg-gray-50 px-4 py-2 font-mono text-xs text-gray-500">
-              {imgMatch[1]}
-            </figcaption>
-          )}
-        </figure>
-      );
-      i++;
-      continue;
-    }
-
-    if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
-      const items = [];
-      while (
-        i < lines.length &&
-        (lines[i].trim().startsWith("- ") || lines[i].trim().startsWith("* "))
-      ) {
-        items.push(lines[i].trim().slice(2));
-        i++;
-      }
-      elements.push(
-        <ul key={key++} className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-gray-600">
-          {items.map((item, idx) => (
-            <li key={idx}>{renderInline(item)}</li>
-          ))}
-        </ul>
-      );
-      continue;
-    }
-
-    elements.push(
-      <p key={key++} className="text-sm leading-relaxed text-gray-600">
-        {renderInline(trimmed)}
-      </p>
-    );
-    i++;
-  }
-
-  return <div className="mt-8 space-y-4">{elements}</div>;
-}
-
 export default async function CaseStudyPage({ params }) {
   const { slug } = await params;
   const project = allProjects.find((p) => getSlug(p) === slug);
@@ -224,7 +41,19 @@ export default async function CaseStudyPage({ params }) {
   if (!fs.existsSync(mdPath)) {
     notFound();
   }
-  const markdown = fs.readFileSync(mdPath, "utf8");
+
+  let markdown = fs.readFileSync(mdPath, "utf8");
+  const previewMatch = markdown.match(/\r?\n## Preview\r?\n([\s\S]*)$/i);
+  const previewImages = [];
+  if (previewMatch) {
+    const imgRegex = /!\[([^\]]*)\]\(([^)]+)\)/g;
+    let m;
+    while ((m = imgRegex.exec(previewMatch[1])) !== null) {
+      previewImages.push({ alt: m[1], src: m[2] });
+    }
+    markdown = markdown.slice(0, previewMatch.index);
+  }
+  const html = marked.parse(markdown, { gfm: true, breaks: false });
 
   const { name, desc, note, tech, links = [], href } = project;
   const displayLinks =
@@ -266,7 +95,30 @@ export default async function CaseStudyPage({ params }) {
         )}
       </header>
 
-      <MarkdownContent source={markdown} />
+      <article
+        className="mt-8 space-y-4 text-sm leading-relaxed text-gray-600
+          [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:font-mono [&_h2]:text-[11px] [&_h2]:font-semibold [&_h2]:uppercase [&_h2]:tracking-[0.15em] [&_h2]:text-emerald-600
+          [&_h3]:mt-7 [&_h3]:mb-2 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-gray-900
+          [&_h4]:mt-5 [&_h4]:mb-1.5 [&_h4]:text-sm [&_h4]:font-semibold [&_h4]:text-gray-900
+          [&_p]:leading-relaxed
+          [&_strong]:font-semibold [&_strong]:text-gray-900
+          [&_a]:text-emerald-700 [&_a]:underline [&_a:hover]:text-emerald-900
+          [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5
+          [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5
+          [&_li>ul]:mt-1.5 [&_li>ol]:mt-1.5
+          [&_code]:rounded [&_code]:bg-gray-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_code]:text-gray-800
+          [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-gray-100 [&_pre]:bg-gray-50 [&_pre]:p-4
+          [&_pre_code]:bg-transparent [&_pre_code]:p-0
+          [&_blockquote]:border-l-2 [&_blockquote]:border-emerald-600 [&_blockquote]:pl-4 [&_blockquote]:italic
+          [&_hr]:my-6 [&_hr]:border-gray-100
+          [&_table]:my-4 [&_table]:w-full [&_table]:border-collapse [&_table]:text-left [&_table]:text-xs
+          [&_th]:border-b [&_th]:border-gray-200 [&_th]:bg-gray-50 [&_th]:px-3 [&_th]:py-2 [&_th]:font-mono [&_th]:font-semibold [&_th]:text-gray-900
+          [&_td]:border-b [&_td]:border-gray-100 [&_td]:px-3 [&_td]:py-2
+          [&_img]:my-4 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-lg [&_img]:border [&_img]:border-gray-100"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+
+      <ScreenshotSlider images={previewImages} />
     </main>
   );
 }
