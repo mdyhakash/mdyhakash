@@ -2,7 +2,7 @@ import { profile } from "@/app/data";
 import myPhoto from "@/public/myphoto.webp";
 import Image from "next/image";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { MdDescription, MdEmail } from "react-icons/md";
+import { MdDescription, MdEmail, MdPhotoLibrary } from "react-icons/md";
 const pill =
   "inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm font-medium text-gray-900 transition hover:bg-gray-100";
 
@@ -25,6 +25,14 @@ export default function Header() {
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
           <a
+            href={links.resume}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-gray-900 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-gray-700"
+          >
+            <MdDescription /> Resume
+          </a>
+          <a
             href={links.github}
             target="_blank"
             rel="noreferrer"
@@ -43,13 +51,8 @@ export default function Header() {
           <a href={`mailto:${links.email}`} className={pill}>
             <MdEmail /> Email
           </a>
-          <a
-            href={links.resume}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-gray-900 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-gray-700"
-          >
-            <MdDescription /> Resume
+          <a href="/gallery" className={pill}>
+            <MdPhotoLibrary /> Gallery
           </a>
         </div>
       </div>

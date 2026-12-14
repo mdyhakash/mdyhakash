@@ -3,21 +3,25 @@ export const awards = [
     sub: "University of Asia Pacific, Department of CSE",
     year: "2024",
     title: "Dean's List, Spring 2024",
+    "credentialUrl": "https://drive.google.com/file/d/1NCdPu612uJTVg_neZ-R5XfD6tKYKE3nv/view?usp=sharing"
   },
   {
     sub: "University of Asia Pacific, Department of CSE",
     year: "2025",
     title: "Dean's List, Fall 2024",
+    "credentialUrl": "https://drive.google.com/file/d/1bxYfh5nroS3_8wazTgLspWGr28eBnPzY/view?usp=sharing"
   },
   {
     sub: "Innovatex 2025, National Hackathon",
     year: "2025",
     title: "Champion, Software Showcase",
+    "credentialUrl": "https://drive.google.com/file/d/1j-uj5uSkhj4R2brEPMFtw0M4BIvhPqtz/view?usp=sharing"
   },
   {
     sub: "Innovatex 2025, National Hackathon",
     year: "2025",
     title: "Runner-up, Hackathon",
+    "credentialUrl": "https://drive.google.com/file/d/1GxdKXJl8tzQiwsaPiHbom-lznI_2QbBe/view?usp=sharing"
   },
   {
     sub: "MIST Inventious",

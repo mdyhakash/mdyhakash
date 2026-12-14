@@ -60,7 +60,7 @@ export default async function CaseStudyPage({ params }) {
     links.length > 0 ? links : href ? [{ label: "GitHub", href }] : [];
 
   return (
-    <main className="mx-auto max-w-[860px] px-6 py-16">
+    <main className="mx-auto max-w-[860px] overflow-x-hidden px-4 py-12 sm:px-6 sm:py-16">
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 font-mono text-xs text-gray-400 transition hover:text-gray-900"
@@ -73,7 +73,7 @@ export default async function CaseStudyPage({ params }) {
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-emerald-600">
           Case Study
         </p>
-        <h1 className="mt-2 text-3xl font-bold text-gray-900">{name}</h1>
+        <h1 className="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl">{name}</h1>
         {(desc || note) && <p className="mt-3 leading-relaxed">{desc || note}</p>}
         {tech && <p className="mt-3 font-mono text-xs text-gray-400">{tech}</p>}
 
@@ -96,22 +96,22 @@ export default async function CaseStudyPage({ params }) {
       </header>
 
       <article
-        className="mt-8 space-y-4 text-sm leading-relaxed text-gray-600
+        className="mt-8 space-y-4 break-words text-sm leading-relaxed text-gray-600
           [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:font-mono [&_h2]:text-[11px] [&_h2]:font-semibold [&_h2]:uppercase [&_h2]:tracking-[0.15em] [&_h2]:text-emerald-600
           [&_h3]:mt-7 [&_h3]:mb-2 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-gray-900
           [&_h4]:mt-5 [&_h4]:mb-1.5 [&_h4]:text-sm [&_h4]:font-semibold [&_h4]:text-gray-900
           [&_p]:leading-relaxed
           [&_strong]:font-semibold [&_strong]:text-gray-900
-          [&_a]:text-emerald-700 [&_a]:underline [&_a:hover]:text-emerald-900
+          [&_a]:break-all [&_a]:text-emerald-700 [&_a]:underline [&_a:hover]:text-emerald-900
           [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5
           [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5
           [&_li>ul]:mt-1.5 [&_li>ol]:mt-1.5
-          [&_code]:rounded [&_code]:bg-gray-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_code]:text-gray-800
-          [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-gray-100 [&_pre]:bg-gray-50 [&_pre]:p-4
+          [&_code]:break-words [&_code]:rounded [&_code]:bg-gray-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_code]:text-gray-800
+          [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-gray-100 [&_pre]:bg-gray-50 [&_pre]:p-4
           [&_pre_code]:bg-transparent [&_pre_code]:p-0
           [&_blockquote]:border-l-2 [&_blockquote]:border-emerald-600 [&_blockquote]:pl-4 [&_blockquote]:italic
           [&_hr]:my-6 [&_hr]:border-gray-100
-          [&_table]:my-4 [&_table]:w-full [&_table]:border-collapse [&_table]:text-left [&_table]:text-xs
+          [&_table]:my-4 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:border-collapse [&_table]:text-left [&_table]:text-xs
           [&_th]:border-b [&_th]:border-gray-200 [&_th]:bg-gray-50 [&_th]:px-3 [&_th]:py-2 [&_th]:font-mono [&_th]:font-semibold [&_th]:text-gray-900
           [&_td]:border-b [&_td]:border-gray-100 [&_td]:px-3 [&_td]:py-2
           [&_img]:my-4 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-lg [&_img]:border [&_img]:border-gray-100"
