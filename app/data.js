@@ -106,6 +106,13 @@ export const learning = [
 
 export const projects = [
   {
+    "name": "Enterprise Operations & Management Portal",
+    "desc": "Internal multi-module operations platform (25+ modules) built on an existing company codebase—customizing shared components, building feature modules, and integrating REST APIs, virtualized tables, RBAC, and PDF/Excel exports.",
+    "tech": "React 19, Vite, Tailwind CSS, Radix UI, Redux Toolkit, Recharts, Vitest",
+    "links": [],
+    "caseStudy": "enterprise-operations"
+  },
+  {
     name: "BookingGlobal",
     desc: "5-portal healthcare and medical tourism platform (Patient, Doctor, Hospital, Partner, and Admin portals) with role-based workflows.",
     tech: "Next.js, React, Tailwind CSS, Role-Based Portals",
